@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple CV Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  input, textarea { width: 100%; padding: 8px; margin: 5px 0; }
+  button { padding: 10px 20px; margin-top: 10px; }
+  #cvPreview { border: 1px solid #333; padding: 20px; margin-top: 20px; }
+  h1, h2 { margin: 5px 0; }
+</style>
+</head>
+<body>
+
+<h1>Simple CV Generator</h1>
+
+<div id="formInput">
+  <label>Name:</label>
+  <input type="text" id="name" placeholder="Your full name">
+
+  <label>Email:</label>
+  <input type="email" id="email" placeholder="you@example.com">
+
+  <label>Phone:</label>
+  <input type="text" id="phone" placeholder="+8801XXXXXXXXX">
+
+  <label>Education:</label>
+  <textarea id="education" placeholder="Your education details"></textarea>
+
+  <label>Experience:</label>
+  <textarea id="experience" placeholder="Your work experience"></textarea>
+
+  <button onclick="generateCV()">Generate PDF CV</button>
+</div>
+
+<div id="cvPreview" style="display:none;">
+  <h1 id="cvName"></h1>
+  <p><strong>Email:</strong> <span id="cvEmail"></span></p>
+  <p><strong>Phone:</strong> <span id="cvPhone"></span></p>
+  <h2>Education</h2>
+  <p id="cvEducation"></p>
+  <h2>Experience</h2>
+  <p id="cvExperience"></p>
+</div>
+
+<script>
+function generateCV() {
+  // Get input values
+  const name = document.getElementById('name').value || 'N/A';
+  const email = document.getElementById('email').value || 'N/A';
+  const phone = document.getElementById('phone').value || 'N/A';
+  const education = document.getElementById('education').value || 'N/A';
+  const experience = document.getElementById('experience').value || 'N/A';
+
+  // Fill CV preview
+  document.getElementById('cvName').innerText = name;
+  document.getElementById('cvEmail').innerText = email;
+  document.getElementById('cvPhone').innerText = phone;
+  document.getElementById('cvEducation').innerText = education;
+  document.getElementById('cvExperience').innerText = experience;
+
+  // Show CV preview
+  document.getElementById('cvPreview').style.display = 'block';
+
+  // Generate PDF
+  const element = document.getElementById('cvPreview');
+  html2pdf().set({ margin: 0.5, filename: `${name}_CV.pdf`, html2canvas: { scale: 2 } }).from(element).save();
+}
+</script>
+
+</body>
+</html>
